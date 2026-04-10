@@ -1,0 +1,48 @@
+name: email-triage-env
+version: "1.0.0"
+description: >
+  AI email triage environment: classify urgency, route to departments,
+  extract action items, and draft replies. Three tasks of increasing difficulty.
+author: sai12ram
+tags:
+  - openenv
+  - email
+  - nlp
+  - triage
+  - real-world
+tasks:
+  - id: easy
+    description: Classify email urgency and route to correct department
+    difficulty: easy
+  - id: medium
+    description: Classify urgency, route email, and extract action items
+    difficulty: medium
+  - id: hard
+    description: Full triage — classify, route, extract deadlined action items, draft reply
+    difficulty: hard
+action_space:
+  type: object
+  properties:
+    urgency:
+      type: string
+      enum: [urgent, normal, low]
+    department:
+      type: string
+      enum: [billing, technical, sales, hr, legal, other]
+    reply_draft:
+      type: string
+      nullable: true
+    action_items:
+      type: array
+      items:
+        type: string
+      nullable: true
+observation_space:
+  type: object
+  properties:
+    email_subject: {type: string}
+    email_body: {type: string}
+    sender: {type: string}
+    task_instruction: {type: string}
+    step_number: {type: integer}
+    feedback: {type: string, nullable: true}
