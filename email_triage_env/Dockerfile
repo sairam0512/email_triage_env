@@ -7,7 +7,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl \
     && rm -rf /var/lib/apt/lists/*
 
 # ── Install Python dependencies (cached layer) ────────────────────────────
-# After `openenv push`, the Dockerfile is moved to the repo root, so
+# After openenv push, the Dockerfile is moved to the repo root, so
 # requirements.txt is found at the build-context root (same directory).
 COPY requirements.txt ./requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
@@ -28,7 +28,7 @@ ENV HOST=0.0.0.0
 ENV WORKERS=1
 ENV TASK_ID=easy
 
-# LLM / inference — override with -e at `docker run` time
+# LLM / inference — override with -e at docker run time
 ENV HF_TOKEN=""
 ENV API_BASE_URL="https://router.huggingface.co/v1"
 ENV MODEL_NAME="Qwen/Qwen2.5-72B-Instruct"
